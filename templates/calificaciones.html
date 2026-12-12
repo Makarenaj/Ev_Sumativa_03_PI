@@ -6,16 +6,21 @@
 {% endblock %}
 {% block content %}
 {% set es_corredor = usuario_actual.rol == "corredor" %}
+{% set puede_modificar = usuario_actual.rol in ("corredor", "administrador") %}
 <section class="page-heading">
   <div>
     <h1>Calificaciones</h1>
     <p class="muted">
       {% if es_corredor %}Busca, ingresa y administra las calificaciones de tu corredora. Los datos oficiales de Bolsa son de solo lectura.
+      {% elif puede_modificar %}Consulta, ingresa, modifica y elimina las calificaciones de todas las corredoras. Los datos oficiales de Bolsa son de solo lectura.
       {% else %}Consulta de las calificaciones de todas las corredoras. Tu perfil es de solo lectura.{% endif %}
     </p>
   </div>
-  {% if es_corredor %}
+  {% if puede_modificar %}
   <a class="button button-primary" href="{{ url_for('nueva_calificacion') }}">+ Ingresar calificación</a>
+  {% endif %}
+  {% if es_corredor %}
+  <a class="button button-secondary" href="{{ url_for('cargar_csv') }}">Carga masiva (CSV)</a>
   {% endif %}
 </section>
 
@@ -116,7 +121,7 @@
   {% else %}
     <div class="empty-state">
       <h3>No hay resultados</h3>
-      <p class="muted">Prueba otros filtros{% if es_corredor %} o ingresa una calificación nueva{% endif %}.</p>
+      <p class="muted">Prueba otros filtros{% if puede_modificar %} o ingresa una calificación nueva{% endif %}.</p>
     </div>
   {% endif %}
 </section>

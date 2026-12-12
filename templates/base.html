@@ -19,6 +19,15 @@
       </p>
     </div>
     {% if usuario_actual %}
+      <nav class="topnav" aria-label="Secciones">
+        <a href="{{ url_for('calificaciones') }}">Calificaciones</a>
+        {% if usuario_actual.rol == "corredor" %}
+          <a href="{{ url_for('cargar_csv') }}">Carga masiva (CSV)</a>
+        {% endif %}
+        {% if usuario_actual.rol in ("analista", "administrador") %}
+          <a href="{{ url_for('ver_log') }}">Registro de operaciones</a>
+        {% endif %}
+      </nav>
       <form class="topbar-user" action="{{ url_for('logout') }}" method="post">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <button class="button button-inverse button-small" type="submit">Cerrar sesión</button>
