@@ -198,3 +198,21 @@ Si `psql` no se reconoce en Windows, usa la ruta completa
 - La pantalla de carga CSV rechaza el archivo: revisa que sea UTF-8, que tenga las 38 columnas de `ejemplos/carga_valida.csv` y que la suma de los factores 8 a 19 no supere 1. El mensaje indica la fila del archivo (la 1 es el encabezado).
 
 Más decisiones de base de datos, cálculo y seguridad: [DECISIONES.md](./DECISIONES.md).
+
+## Ejecutar en Windows
+
+En el cmd (con `psql` en el PATH):
+
+```
+set DATABASE_URL=postgresql://postgres:TU_CLAVE@localhost:5432/calificaciones
+set FLASK_SECRET_KEY=un_texto_largo_cualquiera
+python app.py
+```
+
+En PowerShell, en vez de `set` se usa:
+
+```
+$env:DATABASE_URL="postgresql://postgres:TU_CLAVE@localhost:5432/calificaciones"
+$env:FLASK_SECRET_KEY="un_texto_largo_cualquiera"
+python app.py
+```
