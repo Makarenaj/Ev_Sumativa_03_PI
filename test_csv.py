@@ -133,3 +133,8 @@ def test_una_fila_invalida_basta_para_rechazar_todo():
     resultado = leer_csv(texto([fila(), fila(instrumento="Mala", secuencia="20002", factor_8="2"), fila(instrumento="Buena", secuencia="20003")]))
     assert not resultado.valido and resultado.filas_invalidas == 1 and len(resultado.filas) == 2
     assert "Fila 3" in resultado.resumen_error()
+
+def test_separador_punto_y_coma_con_decimales_con_coma():
+    contenido = texto([fila(factor_8="0,5", factor_9="0,5")], delimitador=";")
+    resultado = leer_csv(contenido)
+    assert resultado.valido and resultado.filas[0]["factores"][8] == D("0.5")
